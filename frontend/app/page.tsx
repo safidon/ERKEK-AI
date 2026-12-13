@@ -8,6 +8,7 @@ import {
 } from "@/lib/auth";
 import { LanguageSwitcher, useLang } from "@/lib/i18n";
 
+import { IntroSplash } from "./intro-splash";
 import { TelegramIcon } from "./settings/telegram-link";
 
 const API_URL =
@@ -63,6 +64,8 @@ export default function Home() {
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-black text-white">
+
+      <IntroSplash />
 
       {/* BACKGROUND */}
 
