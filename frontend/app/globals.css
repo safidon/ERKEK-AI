@@ -258,3 +258,75 @@ textarea.chat-input:focus {
 @media (prefers-reduced-motion: reduce) {
   .erk-intro { display: none; }
 }
+
+/* =====================================================
+   Hero: кіру анимациясы және басты батырма hover-эффектісі
+   Intro көрсетіліп тұрғанда hero анимациясы күтіп тұрады.
+   ===================================================== */
+
+.erk-enter {
+  --hero-start: 0.15s; /* алғашқы элементтің кідірісі */
+  --hero-step: 0.12s;  /* элементтер арасындағы қадам */
+  --hero-dur: 0.9s;    /* әр элементтің ұзақтығы */
+  animation: erk-hero-in var(--hero-dur) cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--hero-start) + var(--d, 0) * var(--hero-step)) both;
+}
+
+.erk-enter-lg {
+  animation-name: erk-hero-in-lg;
+  --hero-dur: 1.2s;
+}
+
+.erk-enter-preview {
+  animation-name: erk-hero-in-preview;
+  --hero-dur: 1.1s;
+}
+
+main:has(.erk-intro:not(.erk-intro-out):not([style*="none"])) .erk-enter {
+  animation-play-state: paused;
+}
+
+@keyframes erk-hero-in {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+}
+
+@keyframes erk-hero-in-lg {
+  from { opacity: 0; transform: translateY(14px); letter-spacing: 0.08em; filter: blur(10px); }
+}
+
+@keyframes erk-hero-in-preview {
+  from { opacity: 0; transform: translateY(48px) scale(0.97); }
+}
+
+/* Басты батырма: алтын жарқыл өтеді, жебе алға жылжиды */
+.erk-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.erk-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 248 230 / 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.erk-cta:hover::after { transform: translateX(120%); }
+.erk-cta:hover { transform: translateY(-1px); }
+.erk-cta:active { transform: scale(0.98); }
+
+.erk-arrow {
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.erk-cta:hover .erk-arrow { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .erk-enter { animation: none; }
+  .erk-cta::after, .erk-arrow { transition: none; }
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { useRouter } from "next/navigation";
 
 import {
@@ -143,7 +143,7 @@ export default function Home() {
 
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center px-4 pb-24 pt-20 text-center sm:px-6 sm:pt-28">
 
-          <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-gold-500/25 bg-gold-500/[0.06] px-4 py-2 text-xs font-medium text-gold-300">
+          <div style={{ "--d": 0 } as CSSProperties} className="erk-enter mb-8 inline-flex items-center gap-2.5 rounded-full border border-gold-500/25 bg-gold-500/[0.06] px-4 py-2 text-xs font-medium text-gold-300">
 
             <span className="text-[9px] text-gold-500">◆</span>
 
@@ -154,16 +154,18 @@ export default function Home() {
 
           <h1 className="max-w-4xl text-5xl font-semibold leading-[1.02] sm:text-7xl lg:text-[96px]">
 
-            {tr("Өмірдегі ойларыңды", "Разберём твои мысли")}
+            <span style={{ "--d": 1 } as CSSProperties} className="erk-enter block">
+              {tr("Өмірдегі ойларыңды", "Разберём твои мысли")}
+            </span>
 
-            <span className="text-gold-gradient block pb-2 italic">
+            <span style={{ "--d": 2 } as CSSProperties} className="erk-enter erk-enter-lg text-gold-gradient block pb-2 italic">
               {tr("бірге талдайық.", "вместе.")}
             </span>
 
           </h1>
 
 
-          <p className="mt-8 max-w-2xl text-base leading-8 text-neutral-400 sm:text-lg">
+          <p style={{ "--d": 3 } as CSSProperties} className="erk-enter mt-8 max-w-2xl text-base leading-8 text-neutral-400 sm:text-lg">
 
             {tr(
               "ERKEK AI — жұмыс, қаржы, отбасы, мақсаттар және күнделікті шешімдер туралы сөйлесуге арналған жеке AI көмекші.",
@@ -173,14 +175,14 @@ export default function Home() {
           </p>
 
 
-          <div className="mt-10 flex w-full max-w-md flex-col gap-3 sm:flex-row sm:justify-center">
+          <div style={{ "--d": 4 } as CSSProperties} className="erk-enter mt-10 flex w-full max-w-md flex-col gap-3 sm:flex-row sm:justify-center">
 
             <button
               onClick={handleStart}
-              className="flex flex-1 items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-black transition"
+              className="erk-cta flex flex-1 items-center justify-center gap-2 rounded-full bg-white px-7 py-4 font-semibold text-black transition"
             >
               {tr("ERKEK AI-мен сөйлесу", "Поговорить с ERKEK AI")}
-              <span aria-hidden>→</span>
+              <span aria-hidden className="erk-arrow">→</span>
             </button>
 
             <button
@@ -199,7 +201,8 @@ export default function Home() {
               href={telegramUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-sm text-neutral-400 transition hover:text-gold-300"
+              style={{ "--d": 5 } as CSSProperties}
+              className="erk-enter mt-4 inline-flex items-center gap-2 text-sm text-neutral-400 transition hover:text-gold-300"
             >
               <TelegramIcon className="h-4 w-4 text-[#2AABEE]" />
               {tr("Немесе тіркелмей-ақ Telegram-да жаз →", "Или пиши в Telegram без регистрации →")}
@@ -209,7 +212,7 @@ export default function Home() {
 
           {/* CHAT PREVIEW */}
 
-          <div className="relative mt-20 w-full max-w-3xl">
+          <div style={{ "--d": 6 } as CSSProperties} className="erk-enter erk-enter-preview relative mt-20 w-full max-w-3xl">
 
             <div className="absolute -inset-8 rounded-[40px] bg-gold-500/[0.06] blur-3xl" />
 
