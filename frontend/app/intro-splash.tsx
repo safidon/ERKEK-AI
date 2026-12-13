@@ -48,13 +48,9 @@ export function IntroSplash() {
       // sessionStorage жоқ болуы мүмкін — анимацияны көрсете береміз.
     }
 
-    if (seen) {
-      setPhase("done");
-      return;
-    }
-
-    const fadeTimer = setTimeout(() => setPhase("fade"), SHOW_MS);
-    const doneTimer = setTimeout(() => setPhase("done"), SHOW_MS + FADE_MS);
+    // Бұрын көрсетілген болса, intro скрипт арқылы жасырылған — тек DOM-нан алып тастаймыз.
+    const fadeTimer = setTimeout(() => setPhase(seen ? "done" : "fade"), seen ? 0 : SHOW_MS);
+    const doneTimer = setTimeout(() => setPhase("done"), seen ? 0 : SHOW_MS + FADE_MS);
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setPhase("done");
